@@ -24,7 +24,7 @@ http:
   mitm:
     - "c.apple.news"
   script:
-    - match: '^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?|$))'
+    - match: '^https?:\/\/c\.apple\.news\/(?:AgE[A-Za-jl-z0-9_-][A-Za-z0-9_-]*|P\/1\/[^/?#]+\/imgfile(?:\?|$))'
       name: AppleNewsBilingual
       type: response
       require-body: true

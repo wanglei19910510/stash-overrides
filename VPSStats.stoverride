@@ -1,0 +1,33 @@
+name: "USAVPS 流量与到期监控"
+desc: "在 Stash 首页磁贴中实时展示 vps-stats.internal 的已用流量、剩余流量、今日流量、重置倒计时，并支持填写 VPS 续费到期时间。"
+author: "wanglei19910510"
+category: "VPS 监控"
+version: "1"
+
+arguments-version: 1
+arguments:
+  tile_title:
+    type: input
+    title: "磁贴标题"
+    description: "显示在 Stash 首页卡片顶部的名称"
+    default: "USAVPS 流量"
+  expire_date:
+    type: input
+    title: "VPS 到期日期（可选）"
+    description: "格式 YYYY-MM-DD（如 2027-12-28），留空则只显示流量重置日"
+    default: ""
+
+tiles:
+  - name: vps-stats-tile
+    interval: 600
+    title: "${args.tile_title}"
+    content: "正在获取 VPS 流量..."
+    icon: "server.rack"
+    backgroundColor: "#2E7D32"
+    url: "http://vps-stats.internal"
+    argument: "title=${args.tile_title}&expire=${args.expire_date}&url=http://vps-stats.internal"
+
+script-providers:
+  vps-stats-tile:
+    url: https://raw.githubusercontent.com/wanglei19910510/stash-overrides/main/vps-stats-tile.js
+    interval: 86400

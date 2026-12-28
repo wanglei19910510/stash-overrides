@@ -1,0 +1,29 @@
+name: "Apple APNs 推送修复"
+desc: "修复 Telegram、X、Instagram、YouTube 等海外 App 在大陆网络下收不到 iOS 推送通知的问题（按 Stash 官方文档将 Apple APNs 流量分流走代理）。安装后请在参数中填写实际的策略组或节点名称，并开关一次飞行模式。"
+author: "wanglei19910510"
+homepage: "https://stash.wiki/faq/ios-push-notifications"
+category: "推送修复"
+version: "1"
+
+arguments-version: 1
+arguments:
+  proxy_group:
+    type: input
+    title: "代理策略组 / 节点名"
+    description: "填写 Stash 中实际走海外 VPS 的策略组或节点名称（区分大小写，如 PROXY、Proxy、节点选择）"
+    default: "PROXY"
+    required: true
+
+rules:
+  - "DOMAIN-SUFFIX,push.apple.com,${args.proxy_group}"
+  - "DOMAIN-SUFFIX,akadns.net,${args.proxy_group}"
+  - "DOMAIN-KEYWORD,apple.com.edgekey.net,${args.proxy_group}"
+  - "IP-CIDR,17.249.0.0/16,${args.proxy_group},no-resolve"
+  - "IP-CIDR,17.252.0.0/16,${args.proxy_group},no-resolve"
+  - "IP-CIDR,17.57.144.0/22,${args.proxy_group},no-resolve"
+  - "IP-CIDR,17.188.128.0/18,${args.proxy_group},no-resolve"
+  - "IP-CIDR,17.188.20.0/23,${args.proxy_group},no-resolve"
+  - "IP-CIDR6,2620:149:a44::/48,${args.proxy_group},no-resolve"
+  - "IP-CIDR6,2403:300:a42::/48,${args.proxy_group},no-resolve"
+  - "IP-CIDR6,2403:300:a51::/48,${args.proxy_group},no-resolve"
+  - "IP-CIDR6,2a01:b740:a42::/48,${args.proxy_group},no-resolve"

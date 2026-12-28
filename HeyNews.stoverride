@@ -1,0 +1,40 @@
+name: "Hey News！Apple News 双语"
+desc: "由 Hey-sayiwanna 的 AppleNewsBilingual v7 转换适配 Stash：Apple News 去广告 + 中英双语精排（支持普通新闻与 News+ 杂志）。"
+author: "Hey-sayiwanna (Stash 适配)"
+homepage: "https://github.com/Hey-sayiwanna/Surge-Modules"
+category: "Apple News"
+version: "7"
+
+rules:
+  # 1. Apple News 广告及 iAd 接口拦截
+  - "DOMAIN-SUFFIX,iadsdk.apple.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN,iadcontent.apple.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN,iadmoo.apple.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN,iadworkbench.apple.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN-SUFFIX,iad.apple.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN-SUFFIX,iad-apple.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN-SUFFIX,advp.apple.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN-SUFFIX,qwapi.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN,qwapi.apple.com,REJECT-NO-DROP,pre-matching"
+  - "DOMAIN,banners.itunes.apple.com,REJECT-NO-DROP,pre-matching"
+  # 2. 阻止正文 CDN 走 QUIC，确保回退 HTTP/2 供脚本解密翻译
+  - "AND,((DOMAIN,c.apple.news),(PROTOCOL,QUIC)),REJECT-NO-DROP"
+
+http:
+  mitm:
+    - "c.apple.news"
+  script:
+    - match: '^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?|$))'
+      name: AppleNewsBilingual
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 1048576
+      timeout: 15
+      engine: jsc
+      argument: "繁体中文=0&翻译引擎=microsoft&翻译出口策略=跟随规则&译文样式=双语精排"
+
+script-providers:
+  AppleNewsBilingual:
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleNews/AppleNewsBilingual.v4.js
+    interval: 86400
